@@ -36,6 +36,18 @@ for (const folder of commandFolders) {
 	}
 }
 
+const actionCmdJson = await import("./action-commands.json", {with: {type: 'json'}});
+const actionCmds = actionCmdJson.default;
+
+for (const cmd of actionCmds) {
+	commands.push({
+			"name": cmd.name,
+			"type": 1,
+			"description": cmd.description,
+			"options": [{"name": "user", "description": cmd.description, "type": 6, "required": true}]
+		}
+	);
+}
 
 // Construct and prepare an instance of the REST module
 const rest = new REST().setToken(process.env.TOKEN!);

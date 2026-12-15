@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { Client, Collection, GatewayIntentBits, Partials} from 'discord.js';
+import {
+	type ChatInputCommandInteraction,
+	Client,
+	Collection,
+	GatewayIntentBits,
+	Partials,
+	SlashCommandBuilder, type User
+} from 'discord.js';
 import 'dotenv/config';
 import { fileURLToPath } from 'node:url';
 import {initializeDisabledCache} from "./functions/commandCache.js";
@@ -31,6 +38,50 @@ for (const folder of commandFolders) {
 			console.log(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
 		}
 	}
+}
+
+function pickRandom<T>(arr: T[]): T {
+	const index: number = Math.floor(Math.random() * arr.length);
+	if (arr[index] === undefined) {
+		throw new Error(`Index ${index} is out of bounds for array of length ${arr.length}`);
+	}
+	return arr[index];
+}
+
+function format(str: string, user: User, target: User) {
+	return str.replace(/{user}/g, user.toString()).replace(/{target}/g, target.toString());
+}
+
+const actionCmdJson = await import("./action-commands.json", {with: {type: 'json'}});
+const actionCmds = actionCmdJson.default;
+
+for (const cmd of actionCmds) {
+	const commandData = new SlashCommandBuilder()
+		.setName(cmd.name)
+		.setDescription(cmd.description)
+		.addUserOption(option =>
+			option.setName('user').setDescription('Target user').setRequired(true)
+		);
+
+	client.commands.set(cmd.name, {
+		data: commandData,
+		execute: async (interaction: ChatInputCommandInteraction) => {
+			await interaction.deferReply();
+			const target = interaction.options.getUser('user');
+			if (!target) return;
+
+			let raw: string;
+			if (interaction.user.id === target.id) {
+				raw = cmd.selfResponse || pickRandom(cmd.responses);
+			} else if (target.id === interaction.client.user.id) {
+				raw = cmd.bot || pickRandom(cmd.responses);
+			} else {
+				raw = pickRandom(cmd.responses);
+			}
+
+			return await interaction.editReply(format(raw, interaction.user, target));
+		},
+	});
 }
 
 const eventsPath = path.join(__dirname, 'events');

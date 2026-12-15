@@ -1,5 +1,12 @@
 import {type ChatInputCommandInteraction, InteractionContextType, SlashCommandBuilder} from "discord.js";
-import { pickRandom } from '../../functions/messages.js';
+
+function pickRandom<T>(arr: T[]): T {
+    const index: number = Math.floor(Math.random() * arr.length);
+    if (arr[index] === undefined) {
+        throw new Error(`Index ${index} is out of bounds for array of length ${arr.length}`);
+    }
+    return arr[index];
+}
 
 export default {
     data: new SlashCommandBuilder()
