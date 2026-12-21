@@ -1,74 +1,102 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
 	type ChatInputCommandInteraction,
 	Client,
 	Collection,
 	GatewayIntentBits,
 	Partials,
-	SlashCommandBuilder, type User
+	SlashCommandBuilder,
+	type User,
 } from 'discord.js';
 import 'dotenv/config';
-import { fileURLToPath } from 'node:url';
-import {initializeDisabledCache} from "./functions/commandCache.js";
+import actionCmds from './action-commands.json' with { type: 'json' };
+import { ApplicationIntegrationType, InteractionContextType } from 'discord.js';
+import { initializeDisabledCache } from './functions/commandCache.js';
 
-const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages, GatewayIntentBits.DirectMessages, GatewayIntentBits.MessageContent], partials: [Partials.Channel, Partials.Message] });
+interface ActionCommandConfig {
+	name: string;
+	description: string;
+	responses: string[];
+	selfResponse?: string;
+	bot?: string;
+}
+
+const client = new Client({
+	intents: [
+		GatewayIntentBits.Guilds,
+		GatewayIntentBits.GuildMembers,
+		GatewayIntentBits.GuildMessages,
+		GatewayIntentBits.DirectMessages,
+		GatewayIntentBits.MessageContent,
+	],
+	partials: [Partials.Channel, Partials.Message],
+});
 
 client.commands = new Collection();
 client.cooldowns = new Collection();
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
 const foldersPath = path.join(__dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
 
 for (const folder of commandFolders) {
-	if (folder === '.DS_Store') continue;
 	const commandsPath = path.join(foldersPath, folder);
+	if (!fs.statSync(commandsPath).isDirectory()) continue;
+
 	const commandFiles = fs.readdirSync(commandsPath).filter((file) => file.endsWith('.js'));
+
 	for (const file of commandFiles) {
 		const filePath = path.join(commandsPath, file);
-		const commandModule = await import(filePath);
-		let command = commandModule.default || commandModule;
-		if (command.default) {
-			command = command.default;
-		}
+		const commandModule = await import(pathToFileURL(filePath).href);
+		const command = commandModule.default?.default || commandModule.default || commandModule;
+
 		if ('data' in command && 'execute' in command) {
 			client.commands.set(command.data.name, command);
 		} else {
-			console.log(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
+			console.warn(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
 		}
 	}
 }
 
 function pickRandom<T>(arr: T[]): T {
-	const index: number = Math.floor(Math.random() * arr.length);
-	if (arr[index] === undefined) {
-		throw new Error(`Index ${index} is out of bounds for array of length ${arr.length}`);
+	if (arr.length === 0) {
+		throw new Error('Cannot pick a random element from an empty array.');
 	}
-	return arr[index];
+	return arr[Math.floor(Math.random() * arr.length)]!;
 }
 
-function format(str: string, user: User, target: User) {
+function format(str: string, user: User, target: User): string {
 	return str.replace(/{user}/g, user.toString()).replace(/{target}/g, target.toString());
 }
 
-const actionCmdJson = await import("./action-commands.json", {with: {type: 'json'}});
-const actionCmds = actionCmdJson.default;
+for (const cmd of actionCmds as ActionCommandConfig[]) {
 
-for (const cmd of actionCmds) {
 	const commandData = new SlashCommandBuilder()
-		.setName(cmd.name)
-		.setDescription(cmd.description)
-		.addUserOption(option =>
-			option.setName('user').setDescription('Target user').setRequired(true)
-		);
+			.setName(cmd.name)
+			.setDescription(cmd.description)
+			.setIntegrationTypes([
+				ApplicationIntegrationType.GuildInstall,
+				ApplicationIntegrationType.UserInstall,
+			])
+			.setContexts([
+				InteractionContextType.Guild,
+				InteractionContextType.BotDM,
+				InteractionContextType.PrivateChannel,
+			])
+			.addUserOption((option) =>
+					option.setName('user').setDescription('Target user').setRequired(true)
+			);
+
 
 	client.commands.set(cmd.name, {
 		data: commandData,
 		execute: async (interaction: ChatInputCommandInteraction) => {
 			await interaction.deferReply();
-			const target = interaction.options.getUser('user');
-			if (!target) return;
+			const target = interaction.options.getUser('user', true);
 
 			let raw: string;
 			if (interaction.user.id === target.id) {
@@ -89,11 +117,8 @@ const eventFiles = fs.readdirSync(eventsPath).filter((file) => file.endsWith('.j
 
 for (const file of eventFiles) {
 	const filePath = path.join(eventsPath, file);
-	const eventModule = await import(filePath);
-	let event = eventModule.default || eventModule;
-	if (event.default) {
-		event = event.default;
-	}
+	const eventModule = await import(pathToFileURL(filePath).href);
+	const event = eventModule.default?.default || eventModule.default || eventModule;
 
 	if (event.once) {
 		client.once(event.name, (...args) => event.execute(...args));
@@ -104,7 +129,11 @@ for (const file of eventFiles) {
 
 initializeDisabledCache();
 
-client.login(process.env.TOKEN);
+if (!process.env.TOKEN) {
+	throw new Error('Missing TOKEN in environment variables.');
+}
+
+await client.login(process.env.TOKEN);
 
 client.on('error', (error) => {
 	console.error('A network or Discord API error occurred:', error);
