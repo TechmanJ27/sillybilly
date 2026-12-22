@@ -1,7 +1,7 @@
 # Sillybilly
 The SillyBilly Discord bot, originally developed for the UES Discord Server and primarily as an expansion of Goober Bot, is an action bot with many interesting, unique commands, many of them suggested by users. 
 
-The full source code is available in this repository.
+The full source code is available in [this repository](https://github.com/TechmanJ27/sillybilly).
 ## Command List
 ### Roleplay
 | Command Name | Description                               |
