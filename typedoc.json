@@ -1,5 +1,0 @@
-{
-  "entryPoints": ["src/commands"],
-  "entryPointStrategy": "expand",
-  "out": "docs"
-}
