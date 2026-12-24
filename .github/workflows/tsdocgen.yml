@@ -1,4 +1,4 @@
-name: GitHub pages
+name: GitHub Pages
 
 on: [push]
 
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    name: TypesSript Doc Generation
+    name: TypeScript Doc Generation
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
