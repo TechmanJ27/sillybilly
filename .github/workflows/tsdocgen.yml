@@ -2,15 +2,13 @@ name: GitHub Pages
 
 on:
   push:
-    branches: [ main ] # Prevents PRs or feature branches from overwriting live docs
+    branches: [ main ]
 
-# Required permissions for deploying to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allows only one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: false
