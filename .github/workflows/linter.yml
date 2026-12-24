@@ -4,11 +4,13 @@ jobs:
     runs-on: ubuntu-latest
     name: Linter action
     steps:
-      - uses: actions/checkout@v2
-      - name: Prepare
-        run: npm ci
-      - name: Linter action
-        id: linter
-        uses: AntonKornus/TypeScript-Linter@1.0.0
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          folder: ./src
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
