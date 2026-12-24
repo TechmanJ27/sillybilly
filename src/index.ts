@@ -11,7 +11,7 @@ import {
 	type User,
 } from 'discord.js';
 import 'dotenv/config';
-import actionCmds from './action-commands.json' with { type: 'json' };
+import actionCmds from '../action-commands.json' with { type: 'json' };
 import { ApplicationIntegrationType, InteractionContextType } from 'discord.js';
 import { initializeDisabledCache } from './functions/commandCache.js';
 

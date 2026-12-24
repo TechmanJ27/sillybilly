@@ -1,6 +1,6 @@
 import { REST, Routes } from 'discord.js';
-import config from './config.json' with { type: 'json' };
-import actionCmds from './action-commands.json' with { type: 'json' };
+import config from '../data/config.json' with { type: 'json' };
+import actionCmds from '../action-commands.json' with { type: 'json' };
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
