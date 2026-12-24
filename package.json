@@ -9,7 +9,8 @@
     "start": "node dist/index.js",
     "deploy-commands": "node deploy-commands.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "typecheck": "npx --package=@typescript/native tsc --noEmit"
   },
   "keywords": [
     "silly",
@@ -23,13 +24,17 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@eslint/js": "^10.0.1",
     "discord.js": "^14.27.0",
     "dotenv": "^17.4.2",
-    "eslint": "^10.17.0"
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.2",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.77.0"
   }
 }
