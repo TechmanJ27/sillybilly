@@ -14,6 +14,7 @@ import 'dotenv/config';
 import actionCmds from '../action-commands.json' with { type: 'json' };
 import { ApplicationIntegrationType, InteractionContextType } from 'discord.js';
 import { initializeDisabledCache } from './functions/commandCache.js';
+import type {Command} from "./types.js";
 
 interface ActionCommandConfig {
 	name: string;
@@ -55,7 +56,7 @@ for (const folder of commandFolders) {
 		const command = commandModule.default?.default || commandModule.default || commandModule;
 
 		if ('data' in command && 'execute' in command) {
-			client.commands.set(command.data.name, command);
+			client.commands.set(command.data.name, command as Command);
 		} else {
 			console.warn(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
 		}

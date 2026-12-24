@@ -1,9 +1,10 @@
 node_modules
 .env
-data/config.json
 /data/*
 .gitignore
 *.js
 *.map
 .idea
 .DS_Store
+cmds.txt
+sillybilly_cmds.json
