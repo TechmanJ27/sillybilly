@@ -1,11 +1,6 @@
 import {SlashCommandBuilder, type ChatInputCommandInteraction} from "discord.js";
 
 export default {
-  /**
-   * /roll <sides>
-   * Roll a die - Or, flip a coin
-   * @param sides - How many sides should the die have? (>=2)
-   **/
   data: new SlashCommandBuilder()
     .setName("roll")
     .setDescription("Roll a die - Or, flip a coin")

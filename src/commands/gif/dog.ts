@@ -1,10 +1,6 @@
 import {ChatInputCommandInteraction, EmbedBuilder, InteractionContextType, SlashCommandBuilder} from "discord.js";
 
 export default{
-    /**
-     * /dog
-     * Get a random dog image
-     **/
     data: new SlashCommandBuilder()
         .setName("dog")
         .setDescription("Get a random dog image")
