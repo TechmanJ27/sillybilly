@@ -1,4 +1,4 @@
-import { REST, Routes } from 'discord.js';
+import { REST, Routes, type RESTPutAPIApplicationCommandsResult } from 'discord.js';
 import config from '../data/config.json' with { type: 'json' };
 import actionCmds from '../action-commands.json' with { type: 'json' };
 import fs from 'node:fs';
@@ -74,9 +74,9 @@ const rest = new REST().setToken(token);
 try {
 	console.log(`Started refreshing ${commands.length} application (/) commands.`);
 
-	const data: any = await rest.put(Routes.applicationCommands(clientId), {
+	const data = await rest.put(Routes.applicationCommands(clientId), {
 		body: commands,
-	});
+	}) as RESTPutAPIApplicationCommandsResult;
 
 	console.log(`Successfully reloaded ${data.length!} application (/) commands.`);
 } catch (error) {

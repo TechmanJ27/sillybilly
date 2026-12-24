@@ -1,4 +1,4 @@
-import { Events, MessageFlags, Collection, type Interaction } from "discord.js";
+import {Events, MessageFlags, Collection, type Interaction, DiscordAPIError} from "discord.js";
 import { disabledCache } from "../functions/commandCache.js";
 
 function isCommandDisabledSync(guildId: string | null, commandName: string): boolean {
@@ -96,8 +96,12 @@ export default {
                 } else {
                     await interaction.reply(errorPayload);
                 }
-            } catch (apiError: any) {
-                console.error("Failed to send error message back to Discord channel:", apiError.message);
+            } catch (apiError) {
+                if (apiError instanceof DiscordAPIError) {
+                    console.error("Failed to send error message back to Discord channel:", apiError.message);
+                } else {
+                    console.error('An unknown error occurred.');
+                }
             }
         }
     },
