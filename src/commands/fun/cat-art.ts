@@ -1,6 +1,10 @@
 import {type ChatInputCommandInteraction, InteractionContextType, SlashCommandBuilder} from "discord.js";
 
 export default {
+    /**
+     * /cat-art
+     * Send a cat
+     **/
     data: new SlashCommandBuilder()
         .setName("cat-art")
         .setDescription('Send a cat')

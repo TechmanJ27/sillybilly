@@ -9,6 +9,11 @@ function pickRandom<T>(arr: T[]): T {
 }
 
 export default {
+    /**
+     * /8ball <question>
+     * Send the magical all-seeing orb a strange query
+     * @param question - The question to ask the 8ball
+     **/
     data: new SlashCommandBuilder()
         .setName("8ball")
         .setDescription('Send the magical all-seeing orb a strange query')

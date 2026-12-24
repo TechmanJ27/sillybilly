@@ -2,6 +2,10 @@ import {ChatInputCommandInteraction, EmbedBuilder, InteractionContextType, Slash
 import('dotenv');
 
 export default{
+    /**
+     * /cat
+     * Get a random cat image
+     **/
     data: new SlashCommandBuilder()
         .setName("cat")
         .setDescription("Get a random cat image")

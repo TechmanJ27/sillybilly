@@ -6,3 +6,4 @@ data/config.json
 *.js
 *.map
 .idea
+.DS_Store

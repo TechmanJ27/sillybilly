@@ -1,13 +1,18 @@
 import {SlashCommandBuilder, type ChatInputCommandInteraction} from "discord.js";
 
 export default {
+  /**
+   * /roll <sides>
+   * Roll a die - Or, flip a coin
+   * @param sides - How many sides should the die have? (>=2)
+   **/
   data: new SlashCommandBuilder()
     .setName("roll")
-    .setDescription("Roll a dice - Or, flip a coin")
+    .setDescription("Roll a die - Or, flip a coin")
     .addIntegerOption(option =>
       option
         .setName("sides")
-        .setDescription("How many sides the dice should have")
+        .setDescription("How many sides the die should have")
         .setMinValue(2)
         .setRequired(true)
     ),

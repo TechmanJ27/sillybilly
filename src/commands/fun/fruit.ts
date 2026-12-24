@@ -9,6 +9,11 @@ function pickRandom<T>(arr: T[]): T {
 }
 
 export default {
+    /**
+     * /fruit <fruit>
+     * Fruit somebody
+     * @param fruis - The fruit to fruit somebody with
+     **/
     data: new SlashCommandBuilder()
         .setName("fruit")
         .setDescription('Fruit somebody')

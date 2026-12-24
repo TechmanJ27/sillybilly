@@ -15,6 +15,11 @@ import { generateMarkovstr } from "../../functions/markov_engine.js";
 const activeGenerations = new Set<string>();
 
 export default {
+    /**
+     * /markovstr <user>
+     * Generate a Markov string based on a user's messages
+     * @param user - The user to train on
+     **/
     data: new SlashCommandBuilder()
         .setName("markovstr")
         .setDescription("Generate a Markov string based on a user's messages")

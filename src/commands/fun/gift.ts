@@ -1,6 +1,12 @@
 import {SlashCommandBuilder, InteractionContextType, type ChatInputCommandInteraction, EmbedBuilder} from "discord.js";
 
 export default {
+    /**
+     * /give <recipient> <item>
+     * Give a user something special
+     * @param recipient - Who are you giving the gift to?
+     * @param item - What are you giving away?
+     **/
     data: new SlashCommandBuilder()
         .setName("give")
         .setDescription("Give a user something special")
