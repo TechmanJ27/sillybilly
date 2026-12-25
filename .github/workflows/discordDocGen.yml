@@ -23,5 +23,5 @@ jobs:
       - name: Generate Discord documentation
         uses: TechmanJ27/discord-doc-gen@v0.5.0
         with:
-          bot_id: "${{ secrets.BOT_ID }}"
-          bot_token: "${{ secrets.BOT_TOKEN }}"
+          bot-id: "${{ secrets.BOT_ID }}"
+          bot-token: "${{ secrets.BOT_TOKEN }}"
