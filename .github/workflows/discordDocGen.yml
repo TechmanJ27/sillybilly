@@ -22,3 +22,6 @@ jobs:
 
       - name: Generate Discord documentation
         uses: actions/discord-doc-gen@v0.5.0
+        with:
+          bot_id: "${{ secrets.BOT_ID }}"
+          bot_token: "${{ secrets.BOT_TOKEN }}"
