@@ -1,3 +1,4 @@
+[![Doc Status](https://github.com/TechmanJ27/sillybilly/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/TechmanJ27/sillybilly/actions/workflows/pages/pages-build-deployment)
 # Sillybilly
 The SillyBilly Discord bot, originally developed for the UES Discord Server and primarily as an expansion of Goober Bot, is an action bot with many interesting, unique commands, many of them suggested by users. 
 
