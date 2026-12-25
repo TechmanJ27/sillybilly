@@ -21,17 +21,4 @@ jobs:
           node-version: '20'
 
       - name: Generate Discord documentation
-        run: |
-          git clone https://github.com/TechmanJ27/discord-doc-gen
-          cd discord-doc-gen
-          npm install
-          npm link
-          cd ..
-          discord-docs gen -c="${{ secrets.BOT_ID }}" -t="${{ secrets.BOT_TOKEN }}" -f=docs
-
-      - name: Commit and push generated docs
-        run: |
-          git config --local user.email "github-actions[bot]@https://github.com"
-          git config --local user.name "github-actions[bot]"
-          git add docs/
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Discord documentation [skip ci]" && git push)
+        uses: actions/discord-doc-gen@v0.5.0
