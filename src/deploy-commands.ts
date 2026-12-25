@@ -8,7 +8,7 @@ import { ApplicationIntegrationType, InteractionContextType } from 'discord.js';
 import 'dotenv/config';
 
 const { clientId } = config;
-const token = process.env.TOKEN;
+const token = process.env.DISCORD_BOT_TOKEN;
 
 if (!token) {
 	throw new Error('Missing TOKEN in environment variables.');
@@ -60,7 +60,7 @@ for (const cmd of actionCmds) {
 		options: [
 			{
 				name: 'user',
-				description: cmd.description,
+				description: cmd.optionDesc,
 				type: 6,
 				required: true,
 			},

@@ -130,11 +130,11 @@ for (const file of eventFiles) {
 
 initializeDisabledCache();
 
-if (!process.env.TOKEN) {
+if (!process.env.DISCORD_BOT_TOKEN) {
 	throw new Error('Missing TOKEN in environment variables.');
 }
 
-await client.login(process.env.TOKEN);
+await client.login(process.env.DISCORD_BOT_TOKEN);
 
 client.on('error', (error) => {
 	console.error('A network or Discord API error occurred:', error);
