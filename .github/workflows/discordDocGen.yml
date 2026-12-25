@@ -1,4 +1,25 @@
-name: discordDocGen.yml
+name: discordDocGen
+
 on: [push]
 
 jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Generate Discord documentation
+        run: |
+          git clone https://github.com/TechmanJ27/discord-doc-gen
+          cd discord-doc-gen
+          npm install
+          npm link
+          cd ..
+          discord-docs gen -c="${{ secrets.BOT_ID }}" -t="${{ secrets.BOT_TOKEN }}" -f=docs
