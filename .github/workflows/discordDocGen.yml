@@ -23,6 +23,12 @@ jobs:
       - name: Generate Discord documentation
         uses: TechmanJ27/discord-doc-gen@v0.5.1
         with:
-          bot-id: "${{ secrets.BOT_ID }}"
-          bot-token: "${{ secrets.BOT_TOKEN }}"
-          header-injection: "<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:url\" content=\"https://techmanj27.github.io/sillybilly\">\n<meta property=\"og:title\" content=\"Sillybilly\">\n<meta property=\"og:description\" content=\"Documentation for the Sillybilly Discord bot, made with Discord Doc Gen\">\n<meta property=\"og:image\" content=\"https://cdn.discordapp.com/avatars/1551408953865539666/5c9aab67b828f91e0b195c2f6fbcd6a2.png?size=4096\">\n<meta name=\"theme-color\" content=\"#fc90f0\">"
+          bot-id: ${{ secrets.BOT_ID }}
+          bot-token: ${{ secrets.BOT_TOKEN }}
+          header-injection: |
+            <meta property="og:type" content="website">
+            <meta property="og:url" content="https://techmanj27.github.io/sillybilly">
+            <meta property="og:title" content="Sillybilly">
+            <meta property="og:description" content="Documentation for the Sillybilly Discord bot, made with Discord Doc Gen">
+            <meta property="og:image" content="https://cdn.discordapp.com/avatars/1551408953865539666/5c9aab67b828f91e0b195c2f6fbcd6a2.png?size=4096">
+            <meta name="theme-color" content="#fc90f0">
