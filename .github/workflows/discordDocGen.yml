@@ -21,7 +21,7 @@ jobs:
           node-version: '20'
 
       - name: Generate Discord documentation
-        uses: TechmanJ27/discord-doc-gen@v0.5.1
+        uses: TechmanJ27/discord-doc-gen@v0.5.1.1
         with:
           bot-id: ${{ secrets.BOT_ID }}
           bot-token: ${{ secrets.BOT_TOKEN }}
