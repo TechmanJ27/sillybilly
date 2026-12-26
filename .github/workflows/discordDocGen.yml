@@ -20,4 +20,4 @@ jobs:
         with:
           bot-id: ${{ secrets.BOT_ID }}
           bot-token: ${{ secrets.BOT_TOKEN }}
-          e: https://techmanj27.github.io/sillybilly
+          embed-link: https://techmanj27.github.io/sillybilly
