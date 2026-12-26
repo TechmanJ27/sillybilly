@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Discord documentation
-        uses: TechmanJ27/discord-doc-gen@v0.5.1.2
+        uses: TechmanJ27/discord-doc-gen@v0.5.2
         with:
           bot-id: ${{ secrets.BOT_ID }}
           bot-token: ${{ secrets.BOT_TOKEN }}
