@@ -24,4 +24,4 @@ jobs:
           embed-link: https://techmanj27.github.io/sillybilly
           
       - name: Prettify HTML file
-        run: npx prettier --write "/docs/index.html/"
+        run: npx --yes prettier --write "docs/index.html"
