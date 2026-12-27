@@ -22,3 +22,6 @@ jobs:
           bot-id: ${{ secrets.BOT_ID }}
           bot-token: ${{ secrets.BOT_TOKEN }}
           embed-link: https://techmanj27.github.io/sillybilly
+          
+      - name: Prettify HTML file
+        run: npx prettier --write "/docs/index.html/"
