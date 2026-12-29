@@ -7,8 +7,8 @@ export default {
 
   async execute(interaction: ChatInputCommandInteraction) {
     let inviteLink = `https://discord.com/oauth2/authorize?client_id=1551408953865539666&permissions=277028654081&scope=bot+applications.commands`
-    if (interaction.guild) {
-      inviteLink += `&integration_type=0&guild_id=YOUR_SERVER_ID&disable_guild_select=true`
+    if (interaction.inGuild()) {
+      inviteLink += `&integration_type=0&guild_id=${interaction.commandGuildId}&disable_guild_select=true`;
     }
     await interaction.reply(inviteLink);
   }
